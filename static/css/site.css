@@ -191,7 +191,12 @@ main {
 }
 
 .secondary { color: var(--text-secondary); }
-.about { max-width: 40em; }
+.about {
+  max-width: 38em;
+  font-size: 19px;
+  font-weight: 300;
+  line-height: 1.5;
+}
 
 /* Home sections */
 .row {
@@ -551,5 +556,6 @@ main {
   .theme-toggle { flex: none; }
   main { gap: 48px; }
   .hero { padding-top: 16px; }
+  .about { font-size: 18px; }
   .numbers { padding: 20px; }
 }
