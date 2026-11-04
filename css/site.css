@@ -193,8 +193,9 @@ main {
 .secondary { color: var(--text-secondary); }
 .about {
   max-width: 38em;
+  color: var(--text-secondary);
   font-size: 19px;
-  font-weight: 300;
+  font-optical-sizing: none;
   line-height: 1.5;
 }
 
