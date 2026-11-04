@@ -2,20 +2,26 @@
 {{ define "main" }}
   <section class="hero">
     <h1>Adam Boscarino</h1>
-    <p class="intro">Software engineer focused on data platforms, currently improving healthcare in America at <a href="https://www.devoted.com">Devoted Health</a>.</p>
-    <p class="secondary">Based in Alexandria, VA. I mainly work in Go and Python, and lately Rust. I also build small apps for coffee, books and cocktails.</p>
+    <p class="about">Software engineer focused on data platforms, currently improving healthcare in America at <a href="https://www.devoted.com">Devoted Health</a>.</p>
+    <p class="about secondary">Based in Alexandria, VA. I mainly work in Go and Python, and lately Rust. I also build small apps for coffee, books, golf and fitness.</p>
   </section>
 
   <section class="row">
     <h2 class="row-label">Open source</h2>
     <div class="row-body">
-      <div class="feature">
-        <h3><a href="https://github.com/astronomer/dag-factory">dag-factory</a></h3>
-        <p>A Python library for generating Apache Airflow DAGs from YAML. I created it, and it now lives at Astronomer with more than 1,400 GitHub stars.</p>
-      </div>
-      <ul class="plain secondary">
-        <li><a class="quiet" href="https://github.com/ajbosco/terraform-provider-segment">terraform-provider-segment</a>: a Terraform provider for Segment.</li>
-        <li><a class="quiet" href="https://github.com/ajbosco/segment-config-go">segment-config-go</a>: a Go client for the Segment Config API.</li>
+      <ul class="entries">
+        <li>
+          <a href="https://github.com/astronomer/dag-factory">dag-factory</a>
+          <span>A Python library for generating Apache Airflow DAGs from YAML. I created it, and it now lives at Astronomer with more than 1,400 GitHub stars.</span>
+        </li>
+        <li>
+          <a href="https://github.com/ajbosco/terraform-provider-segment">terraform-provider-segment</a>
+          <span>A Terraform provider for Segment.</span>
+        </li>
+        <li>
+          <a href="https://github.com/ajbosco/segment-config-go">segment-config-go</a>
+          <span>A Go client for the Segment Config API.</span>
+        </li>
       </ul>
       <a class="more" href="{{ "projects/" | relURL }}">All projects</a>
     </div>
@@ -27,7 +33,7 @@
       <dl class="career">
         <div><dt>Devoted Health</dt><dd>Data platforms, today</dd></div>
         <div><dt>DigitalOcean</dt><dd>Apache Spark, Kafka and Airflow</dd></div>
-        <div><dt>Fitbit</dt><dd>Making sure all your steps were properly counted</dd></div>
+        <div><dt>Fitbit</dt><dd>Made sure all your steps were properly counted</dd></div>
         <div><dt>Carbonite</dt><dd>Helped create and lead the Business Intelligence team</dd></div>
         <div><dt>Oco</dt><dd>Small BI software shop, later acquired by Deloitte</dd></div>
         <div><dt>Travelers</dt><dd>Where I started, after the University of Vermont</dd></div>
