@@ -1,0 +1,11 @@
+<header class="site-header">
+  <a class="mark" href="{{ "/" | relURL }}" aria-label="Adam Boscarino, home"><span>A</span>B</a>
+  <nav aria-label="Main">
+    <a href="{{ "year-in-review/" | relURL }}"{{ if eq .RelPermalink ("year-in-review/" | relURL) }} aria-current="page"{{ end }}>Year in Review</a>
+    <a href="{{ .Site.Params.github }}">GitHub</a>
+    <a href="{{ .Site.Params.linkedin }}">LinkedIn</a>
+  </nav>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme">
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"></circle><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"></path></svg>
+  </button>
+</header>

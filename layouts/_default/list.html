@@ -1,0 +1,14 @@
+{{ define "main" }}
+  <section class="prose">
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+    <ul class="post-list">
+      {{ range .Pages.ByDate.Reverse }}
+        <li>
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2006" }}</time>
+          <a href="{{ .Params.ExternalLink | default .RelPermalink }}">{{ .Title }}{{ with .Params.ExternalLink }} <span aria-label="on Medium">↗</span>{{ end }}</a>
+        </li>
+      {{ end }}
+    </ul>
+  </section>
+{{ end }}

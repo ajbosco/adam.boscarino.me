@@ -1,0 +1,78 @@
+{{ define "width" }}site-wide{{ end }}
+{{ define "main" }}
+  {{ $data := hugo.Data.years }}
+  {{ $count := len $data.columns }}
+  {{ $lastIndex := sub $count 1 }}
+  <section class="hero hero-page">
+    <h1>{{ .Title }}</h1>
+    <p class="intro secondary">{{ .Description }}</p>
+  </section>
+
+  <section class="ledger-section" aria-labelledby="ledger-title">
+    <h2 id="ledger-title">The ledger</h2>
+    <div class="table-scroll" tabindex="0" role="region" aria-labelledby="ledger-title">
+      <table class="ledger">
+        <thead>
+          <tr>
+            <th scope="col">Metric</th>
+            {{ range $data.columns }}<th scope="col" class="num">{{ . }}</th>{{ end }}
+            <th scope="col" class="trend">Trend</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{ range $metric := $data.metrics }}
+            {{/* Each sparkline has its own scale, fitted to the values that row has. */}}
+            {{ $min := 0 }}{{ $max := 0 }}{{ $first := true }}
+            {{ range $metric.values }}
+              {{ with . }}
+                {{ if or $first (lt . $min) }}{{ $min = . }}{{ end }}
+                {{ if or $first (gt . $max) }}{{ $max = . }}{{ end }}
+                {{ $first = false }}
+              {{ end }}
+            {{ end }}
+            {{ $span := sub $max $min }}{{ if eq $span 0 }}{{ $span = 1 }}{{ end }}
+            {{ $path := "" }}{{ $endX := 0.0 }}{{ $endY := 0.0 }}{{ $summary := slice }}
+            <tr>
+              <th scope="row">{{ $metric.name }}</th>
+              {{ range $i, $value := $metric.values }}
+                {{ if $value }}
+                  {{ $x := add 6.0 (div (mul (float $i) 92.0) (float $lastIndex)) }}
+                  {{ $y := sub 24.0 (div (mul (float (sub $value $min)) 18.0) (float $span)) }}
+                  {{ $path = printf "%s%s%.1f %.1f" $path (cond (eq $path "") "M" "L") $x $y }}
+                  {{ $endX = $x }}{{ $endY = $y }}
+                  {{ $formatted := lang.FormatNumberCustom 0 $value "- . ," }}
+                  {{ $summary = $summary | append (printf "%v %s" (index $data.columns $i) $formatted) }}
+                  <td class="num{{ if eq $i $lastIndex }} latest{{ end }}">{{ $formatted }}</td>
+                {{ else }}
+                  <td class="num empty">–</td>
+                {{ end }}
+              {{ end }}
+              {{ $title := printf "%s: %s" $metric.name (delimit $summary ", ") }}
+              <td class="trend">
+                <svg role="img" aria-label="{{ $title }}" width="104" height="30" viewBox="0 0 104 30">
+                  <title>{{ $title }}</title>
+                  <path class="spark-line" d="{{ $path }}" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <circle class="spark-end" cx="{{ printf "%.1f" $endX }}" cy="{{ printf "%.1f" $endY }}" r="4" stroke-width="2"></circle>
+                </svg>
+              </td>
+            </tr>
+          {{ end }}
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Each trend line uses its own scale. A dash means it wasn't on that year's list.</p>
+  </section>
+
+  <section class="recaps-section" aria-labelledby="recaps-title">
+    <h2 id="recaps-title">Year by year</h2>
+    <div class="recaps">
+      {{ range $data.recaps }}
+        <article class="recap" id="{{ .year }}">
+          <h3>{{ .year }}</h3>
+          <p>{{ .intro }}</p>
+          <ul>{{ range .items }}<li>{{ . }}</li>{{ end }}</ul>
+        </article>
+      {{ end }}
+    </div>
+  </section>
+{{ end }}

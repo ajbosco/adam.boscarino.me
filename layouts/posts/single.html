@@ -1,0 +1,13 @@
+{{ define "main" }}
+  <article class="prose">
+    <header class="post-header">
+      <h1>{{ .Title }}</h1>
+      <p class="note"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>{{ if not .Params.ExternalLink }} · {{ .ReadingTime }} min read{{ end }}</p>
+    </header>
+    {{ with .Params.ExternalLink }}
+      <p>This post is on Medium. <a href="{{ . }}">Read it there</a>.</p>
+    {{ else }}
+      {{ .Content }}
+    {{ end }}
+  </article>
+{{ end }}
