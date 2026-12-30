@@ -12,3 +12,13 @@ development commands, validation steps, or durable user preferences. Keep entrie
 and grounded in verified project behavior. Revise or remove stale guidance, and link to
 existing documentation for details instead of duplicating it. Do not record secrets,
 temporary task progress, or unverified assumptions.
+
+## External drive
+
+Since December 29 2026 the Mac mini has a 1 TB external SSD with two volumes: `/Volumes/Dev` for development files and `/Volumes/Time Machine` for backups only.
+
+- Use Dev for heavy files that can be rebuilt: DerivedData (`-derivedDataPath`), Swift builds (`--scratch-path`), test results, screen recordings, packaging work and large downloads. Work in a folder of your own, such as `/Volumes/Dev/adam.boscarino.me-<task>`, and delete it when the task is done.
+- Keep repos, saves, databases, secrets and original artwork on the internal disk. Dev is not backed up, so never keep the only copy of anything there.
+- `/Volumes/Dev/Archives/<repo>` holds older Xcode archives, some linked from the repo's `build/`. `/Volumes/Dev/DerivedData` holds idle build data moved out of Xcode's folder. Leave folders other sessions made alone.
+- Check that it is mounted first (`mount | grep -q ' /Volumes/Dev '`) and use the internal disk if it is not. Never create `/Volumes/Dev` yourself.
+- Free space limits are about the internal disk. Check it even when building on Dev.
