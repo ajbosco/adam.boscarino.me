@@ -1,30 +1,45 @@
 # Year in Review data. Each year: add a value to every metric, and a new entry at the top of "recaps".
-columns: [2020, 2021, 2022, 2023, 2024, 2025]
+columns: [2020, 2021, 2022, 2023, 2024, 2025, 2026]
 
 metrics:
   - name: GitHub contributions
-    values: [1874, 2060, 2649, 2409, 2429, 1896]
+    values: [1874, 2060, 2649, 2409, 2429, 1896, 13573]
   - name: Books read
-    values: [31, 31, 35, 37, 48, 45]
+    values: [31, 31, 35, 37, 48, 45, 50]
   - name: Days closing exercise ring
-    values: [null, 304, 295, 293, 314, 310]
+    values: [null, 304, 295, 293, 314, 310, 226]
   - name: Avg daily exercise, min
-    values: [null, 79, 74, 81, 80, 65]
+    values: [null, 79, 74, 81, 80, 65, 53]
   - name: Days of Duolingo
-    values: [null, null, 339, 365, 365, 365]
+    values: [null, null, 339, 365, 365, 365, 365]
   - name: Peloton miles
-    values: [2580, 2978, 1630, 1202, null, null]
+    values: [2580, 2978, 1630, 1202, null, null, null]
 
 # The numbers teased on the home page.
 highlights:
-  year: 2025
+  year: 2026
   stats:
-    - { number: 45, label: books read }
-    - { number: 18, label: rounds of golf }
-    - { number: 4, label: elbow injections }
-    - { number: 1, label: "wedding, mine" }
+    - { number: 50, label: books read }
+    - { number: 89, label: coffee roasters }
+    - { number: 1, label: elbow surgery }
+    - { number: 1, label: round of golf }
 
 recaps:
+  - year: 2026
+    intro: "2026: more injuries than I'd hoped for, but a new nephew, new hobbies, and Alisa got me through it."
+    items:
+      - "💻 13,573 GitHub contributions"
+      - "🗣️ 365 days of Duolingo"
+      - "🏋️ 226 days closing exercise ring"
+      - "🏃 53 min avg daily exercise"
+      - "📚 50 books read"
+      - "☕ 89 coffee roasters from 24 countries"
+      - "🌍 28 coffee origin countries"
+      - "🏴󠁧󠁢󠁥󠁮󠁧󠁿 1 country visited"
+      - "⛳ 1 round of golf"
+      - "💪 1 elbow surgery"
+      - "🩹 2 ankle ligaments torn"
+      - "👶 1 new nephew"
   - year: 2025
     intro: "2025 was a year of perseverance through injury with one epic highlight."
     items:
