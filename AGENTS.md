@@ -17,11 +17,13 @@ temporary task progress, or unverified assumptions.
 
 Since December 29 2026 the Mac mini has a 1 TB external SSD with two volumes: `/Volumes/Dev` for development files and `/Volumes/Time Machine` for backups only.
 
-- Use Dev for heavy files that can be rebuilt: DerivedData (`-derivedDataPath`), Swift builds (`--scratch-path`), test results, screen recordings, packaging work and large downloads. Work in a folder of your own, such as `/Volumes/Dev/adam.boscarino.me-<task>`, and delete it when the task is done.
-- Keep repos, saves, databases, secrets and original artwork on the internal disk. Dev is not backed up, so never keep the only copy of anything there.
+- **Heavy files that can be rebuilt go on Dev by default** (owner, December 31 2026): DerivedData (`-derivedDataPath`), Swift builds (`--scratch-path`), result bundles, extra worktrees made only for builds, screen recordings once made, packaging work and large downloads. Work in a folder of your own, such as `/Volumes/Dev/adam.boscarino.me-<task>`, and delete it when the task is done.
+- Keep repos, saves, databases, secrets, original artwork, signed archives of shipped builds and simulators on the internal disk. Dev is not backed up, so never keep the only copy of anything there.
+- Build an app you will run in a simulator with DerivedData on the internal disk: a Debug app launched from Dev can hang before its first frame. `simctl io screenshot` also hangs when it writes to Dev, so save captures to the internal disk and move them after.
 - `/Volumes/Dev/Archives/<repo>` holds older Xcode archives, some linked from the repo's `build/`. `/Volumes/Dev/DerivedData` holds idle build data moved out of Xcode's folder. Leave folders other sessions made alone.
 - Check that it is mounted first (`mount | grep -q ' /Volumes/Dev '`) and use the internal disk if it is not. Never create `/Volumes/Dev` yourself.
-- Free space limits are about the internal disk. Check it even when building on Dev.
+- Check both disks before heavy work. Aim for 40 GB free on the internal disk and 100 GB on Dev. Below 20 GB internal, pause what writes to the internal disk (simulators, app and UI tests, captures, archives); builds that write to Dev can go on. Below 10 GB internal, pause all heavy jobs.
+- Deleting files may free nothing at first, because Time Machine's local snapshots can still hold them. macOS drops those after about a day. Ask the owner before deleting any.
 
 ## Year in Review
 
