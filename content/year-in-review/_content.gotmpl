@@ -1,0 +1,18 @@
+{{/* One page per year, so each can be shared with its own preview. */}}
+{{ range hugo.Data.years.recaps }}
+  {{ $year := string .year }}
+  {{ $.AddPage (dict
+    "path" $year
+    "title" (printf "%s in Review" $year)
+    "layout" "year"
+    "description" .intro
+    "params" (dict
+      "year" .year
+      "images" (slice (printf "images/year-in-review/%s.png" $year))
+    )
+  ) }}
+  {{/* The bare card that scripts/cards.sh photographs. Never part of the real site. */}}
+  {{ if eq hugo.Environment "cards" }}
+    {{ $.AddPage (dict "path" (printf "card-%s" $year) "title" $year "layout" "year-card" "params" (dict "year" .year)) }}
+  {{ end }}
+{{ end }}

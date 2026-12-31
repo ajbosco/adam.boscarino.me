@@ -1,4 +1,5 @@
 # Year in Review data. Each year: add a value to every metric, and a new entry at the top of "recaps".
+# Then run "make cards" for the share images, and point "images" in content/year-in-review/_index.md at the new year.
 columns: [2020, 2021, 2022, 2023, 2024, 2025, 2026]
 
 metrics:
@@ -12,21 +13,16 @@ metrics:
     values: [null, 79, 74, 81, 80, 65, 53]
   - name: Days of Duolingo
     values: [null, null, 339, 365, 365, 365, 365]
-  - name: Peloton miles
-    values: [2580, 2978, 1630, 1202, null, null, null]
 
-# The numbers teased on the home page.
-highlights:
-  year: 2026
-  stats:
-    - { number: 50, label: books read }
-    - { number: 89, label: coffee roasters }
-    - { number: 1, label: elbow surgery }
-    - { number: 1, label: round of golf }
-
+# "stats" are the four big numbers on the share card. The home page shows the newest year's.
 recaps:
   - year: 2026
     intro: "2026: more injuries than I'd hoped for, but a new nephew, new hobbies, and Alisa got me through it."
+    stats:
+      - { number: 50, label: books read }
+      - { number: 89, label: coffee roasters }
+      - { number: 1, label: elbow surgery }
+      - { number: 1, label: round of golf }
     items:
       - "💻 13,573 GitHub contributions"
       - "🗣️ 365 days of Duolingo"
@@ -42,6 +38,11 @@ recaps:
       - "👶 1 new nephew"
   - year: 2025
     intro: "2025 was a year of perseverance through injury with one epic highlight."
+    stats:
+      - { number: 45, label: books read }
+      - { number: 18, label: rounds of golf }
+      - { number: 4, label: elbow injections }
+      - { number: 1, label: "wedding, mine" }
     items:
       - "💻 1,896 GitHub contributions"
       - "🗣️ 365 days of Duolingo"
@@ -54,6 +55,11 @@ recaps:
       - "💒 Got married!"
   - year: 2024
     intro: "2024 recap, our first full year in VA and lots of fun travel."
+    stats:
+      - { number: 48, label: books read }
+      - { number: 5, label: countries visited }
+      - { number: 3, label: plates benched }
+      - { number: 1, label: new niece }
     items:
       - "💻 2,429 GitHub contributions"
       - "🗣️ 365 days of Duolingo"
@@ -65,6 +71,11 @@ recaps:
       - "💪 Benched 3 plates"
   - year: 2023
     intro: "2023 had lots of highs and we moved to a new state."
+    stats:
+      - { number: "1,202", label: Peloton miles }
+      - { number: 37, label: books read }
+      - { number: 2, label: countries visited }
+      - { number: 1, label: new house }
     items:
       - "💻 2,409 GitHub contributions"
       - "🚴 1,202 miles on Peloton"
@@ -77,6 +88,11 @@ recaps:
       - "🏠 1 new house"
   - year: 2022
     intro: "2022 was good to me. Our 1st full year in DC and I did things."
+    stats:
+      - { number: "2,649", label: GitHub contributions }
+      - { number: 35, label: books read }
+      - { number: 1, label: country visited }
+      - { number: "∞", label: cocktails made }
     items:
       - "💻 2,649 GitHub contributions"
       - "🚴 1,630 miles on Peloton"
@@ -89,6 +105,11 @@ recaps:
       - "🥃 ∞ cocktails made"
   - year: 2021
     intro: "2021 wasn't a lot better, but I did things."
+    stats:
+      - { number: "2,978", label: Peloton miles }
+      - { number: 190, label: meditation sessions }
+      - { number: 31, label: books read }
+      - { number: 1, label: new city }
     items:
       - "🚴 2,978 miles on Peloton"
       - "💻 2,060 GitHub contributions"
@@ -101,6 +122,11 @@ recaps:
       - "👶 1 new niece"
   - year: 2020
     intro: "2020 obviously not a great year, but I accomplished some things."
+    stats:
+      - { number: "2,580", label: Peloton miles }
+      - { number: 31, label: books read }
+      - { number: 4, label: COVID-19 tests }
+      - { number: 1, label: cat adopted }
     items:
       - "🚴 2,580 miles on Peloton"
       - "💻 1,874 GitHub contributions"

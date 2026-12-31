@@ -1,0 +1,18 @@
+<script>
+  document.querySelectorAll('.share').forEach(function (button) {
+    var canShare = !!navigator.share;
+    if (!canShare && !navigator.clipboard) return;
+    button.hidden = false;
+    button.addEventListener('click', function () {
+      var url = button.dataset.url;
+      if (canShare) {
+        navigator.share({ title: button.dataset.title, url: url }).catch(function () {});
+        return;
+      }
+      navigator.clipboard.writeText(url).then(function () {
+        button.textContent = 'Link copied';
+        setTimeout(function () { button.textContent = 'Share'; }, 2000);
+      }, function () { window.prompt('Copy this link', url); });
+    });
+  });
+</script>

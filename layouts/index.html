@@ -59,7 +59,7 @@
     </div>
   </section>
 
-  {{ with hugo.Data.years.highlights }}
+  {{ with index hugo.Data.years.recaps 0 }}
     <section class="numbers">
       <div class="numbers-head">
         <h2>{{ .year }}, by the numbers</h2>

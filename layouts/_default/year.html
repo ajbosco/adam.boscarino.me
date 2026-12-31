@@ -1,0 +1,9 @@
+{{ define "main" }}
+  {{ $year := .Params.year }}
+  {{ range where hugo.Data.years.recaps "year" $year }}
+    <section class="hero hero-page"><h1>{{ $.Title }}</h1></section>
+    {{ partial "recap.html" (dict "recap" . "link" false) }}
+  {{ end }}
+  <p><a href="{{ "year-in-review/" | relURL }}">See every year since 2020</a></p>
+  {{ partial "share-script.html" . }}
+{{ end }}

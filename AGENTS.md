@@ -22,3 +22,9 @@ Since December 29 2026 the Mac mini has a 1 TB external SSD with two volumes: `/
 - `/Volumes/Dev/Archives/<repo>` holds older Xcode archives, some linked from the repo's `build/`. `/Volumes/Dev/DerivedData` holds idle build data moved out of Xcode's folder. Leave folders other sessions made alone.
 - Check that it is mounted first (`mount | grep -q ' /Volumes/Dev '`) and use the internal disk if it is not. Never create `/Volumes/Dev` yourself.
 - Free space limits are about the internal disk. Check it even when building on Dev.
+
+## Year in Review
+
+`data/years.yaml` drives the ledger, recaps, home page numbers and one shareable page per year
+(`/year-in-review/2026/`, made by `content/year-in-review/_content.gotmpl`). After changing a year's
+`intro` or `stats`, run `make cards` and commit the images in `static/images/year-in-review/`; CI does not draw them.

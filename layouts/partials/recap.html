@@ -1,0 +1,7 @@
+{{ $url := printf "year-in-review/%v/" .recap.year }}
+<article class="recap" id="{{ .recap.year }}">
+  {{ if .link }}<h3><a href="{{ $url | relURL }}">{{ .recap.year }}</a></h3>{{ end }}
+  <p>{{ .recap.intro }}</p>
+  <ul>{{ range .recap.items }}<li>{{ . }}</li>{{ end }}</ul>
+  <button class="share" type="button" hidden data-url="{{ $url | absURL }}" data-title="{{ .recap.year }} in Review" aria-label="Share {{ .recap.year }}">Share</button>
+</article>

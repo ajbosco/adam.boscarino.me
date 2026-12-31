@@ -67,12 +67,9 @@
     <h2 id="recaps-title">Year by year</h2>
     <div class="recaps">
       {{ range $data.recaps }}
-        <article class="recap" id="{{ .year }}">
-          <h3>{{ .year }}</h3>
-          <p>{{ .intro }}</p>
-          <ul>{{ range .items }}<li>{{ . }}</li>{{ end }}</ul>
-        </article>
+        {{ partial "recap.html" (dict "recap" . "link" true) }}
       {{ end }}
     </div>
   </section>
+  {{ partial "share-script.html" . }}
 {{ end }}
